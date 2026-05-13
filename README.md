@@ -35,13 +35,12 @@ This project is licensed under the MIT License – see the [LICENSE](LICENSE) fi
 
 ## Copyright
 
-The authors claiming copyright, if they wish to be known, can list their names here...
-
+The authors claiming copyright.
 Team Member Names
+* Vikasini Senthilkumar
 * Hamidat Bello
 * Smriti Hari
 * Tomiwa Orimoloye
 * Angela Dakay
 * Arsalan Firoozkoohi
-* Vikasini Senthilkumar
 
