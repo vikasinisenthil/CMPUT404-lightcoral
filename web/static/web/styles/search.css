@@ -1,0 +1,90 @@
+.search-authors-section {
+  margin-left: 10px;
+}
+
+.search-container {
+  display: flex;
+  justify-content: left;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.author-search-input {
+  border-radius: 4px;
+  width: 175px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-thumb);
+  color: var(--text-primary);
+  padding: 6px 0 6px 10px;
+}
+
+#author-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--text-primary);
+}
+
+#author-search-button {
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-primary);
+  border: solid 1px var(--border-thumb);
+  background-color: var(--bg-surface);
+  transition: all 0.2s ease;
+}
+
+button.logout {
+  transition: all 0.2s ease;
+}
+
+#author-search-button:hover,
+#follow-button:hover,
+#unfollow-button:hover,
+.logout:hover {
+  background-color: var(--bg-hover);   
+  color: var(--text-tertiary);                   
+  border-color: var(--border-dark);
+  transform: translateY(-1px);      
+}
+
+.search-res-item {
+  display: flex;
+  justify-content: left;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 5px;
+}
+
+a.search-res-name {
+  text-decoration: underline;
+  color: var(--text-primary);
+  transition: all 0.2s ease-in-out;
+}
+
+a.search-res-name:hover {
+  color: var(--text-accent);
+}
+
+.search-res-pic {
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 50%;
+}
+
+.search-res-host {
+  margin-top: 4px;
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.search-res-follow-btn {
+  transition: all 0.2s ease-in;
+}
+
+.search-res-follow-btn:hover {
+  background-color: var(--text-accent-hover-secondary);
+}

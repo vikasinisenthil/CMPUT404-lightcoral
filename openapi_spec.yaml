@@ -1,0 +1,623 @@
+openapi: 3.0.0
+info:
+  title: Project Lightcoral API
+  description: API for managing authors, their entries, and related operations.
+  version: 1.0.0
+
+servers:
+  - url: https://lightcoral-1317e1def318.herokuapp.com/
+    description: Main production server
+
+paths:
+  /api/:
+    get:
+      summary: Root endpoint (just a welcome message)
+      operationId: getRoot
+      responses:
+        '200':
+          description: Welcome message
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Welcome to the Author API"
+
+  /api/authors/:
+    get:
+      summary: Get all authors on this node
+      operationId: getAuthors
+      responses:
+        '200':
+          description: List of authors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    bio:
+                      type: string
+
+  /api/authors/{id}/:
+    get:
+      summary: Get a specific author's profile
+      operationId: getAuthorProfile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: The ID of the author to retrieve
+      responses:
+        '200':
+          description: Author profile
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  bio:
+                    type: string
+        '404':
+          description: Author not found
+
+    put:
+      summary: Update an author's profile
+      operationId: updateAuthorProfile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: The ID of the author to update
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                bio:
+                  type: string
+      responses:
+        '200':
+          description: Author profile updated
+        '400':
+          description: Invalid data
+
+  /api/authors/{id}/entries/:
+    get:
+      summary: Get all entries by an author
+      operationId: getEntriesByAuthor
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: The ID of the author to get entries for
+      responses:
+        '200':
+          description: List of entries by the author
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    entry_id:
+                      type: integer
+                    title:
+                      type: string
+                    content:
+                      type: string
+
+    post:
+      summary: Create a new entry for an author
+      operationId: createEntryForAuthor
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: The ID of the author to create an entry for
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                content:
+                  type: string
+      responses:
+        '201':
+          description: Entry created
+        '400':
+          description: Invalid data
+
+  /api/authors/{id}/entries/{entry_id}/:
+    get:
+      summary: Get a specific entry by an author
+      operationId: getSpecificEntry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: The ID of the author
+        - name: entry_id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: The ID of the entry
+      responses:
+        '200':
+          description: Entry details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  entry_id:
+                    type: integer
+                  title:
+                    type: string
+                  content:
+                    type: string
+        '404':
+          description: Entry not found
+
+    put:
+      summary: Update a specific entry
+      operationId: updateEntry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: The ID of the author
+        - name: entry_id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: The ID of the entry to update
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                content:
+                  type: string
+      responses:
+        '200':
+          description: Entry updated
+        '400':
+          description: Invalid data
+        '404':
+          description: Entry not found
+
+    delete:
+      summary: Delete a specific entry
+      operationId: deleteEntry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: The ID of the author
+        - name: entry_id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: The ID of the entry to delete
+      responses:
+        '204':
+          description: Entry deleted
+        '404':
+          description: Entry not found
+
+components:
+  schemas:
+    Author:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        bio:
+          type: string
+    Entry:
+      type: object
+      properties:
+        entry_id:
+          type: integer
+        title:
+          type: string
+        content:
+          type: string
+
+  /authors/register:
+    post:
+      summary: Register a new author
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                displayName:
+                  type: string
+                  description: The display name of the author.
+                github:
+                  type: string
+                  description: The GitHub username of the author.
+                profileImage:
+                  type: string
+                  description: URL to the author's profile image.
+      responses:
+        '200':
+          description: Successfully registered author
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Author registered successfully.
+                  author:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        description: The unique ID of the author.
+                      displayName:
+                        type: string
+                        description: The display name of the author.
+                      github:
+                        type: string
+                        description: The GitHub username of the author.
+                      profileImage:
+                        type: string
+                        description: The URL to the author's profile image.
+                      registration_status:
+                        type: string
+                        enum:
+                          - pending
+                          - approved
+                          - rejected
+                        description: The current status of the author's registration.
+        '400':
+          description: Bad request (e.g., missing required fields)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Missing required field: displayName
+
+  /authors/{author_id}/entries/{entry_id}/comments:
+    get:
+      summary: Get all comments for a specific entry
+      parameters:
+        - in: path
+          name: author_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the author.
+        - in: path
+          name: entry_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the entry.
+      responses:
+        '200':
+          description: A list of comments on the specified entry
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  type:
+                    type: string
+                    example: comments
+                  comments:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        author:
+                          type: string
+                        content:
+                          type: string
+                        published:
+                          type: string
+                          format: date-time
+        '404':
+          description: Entry or author not found
+
+    post:
+      summary: Add a comment to a specific entry
+      parameters:
+        - in: path
+          name: author_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the author.
+        - in: path
+          name: entry_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the entry.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                content:
+                  type: string
+                  description: The content of the comment.
+      responses:
+        '201':
+          description: Comment created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  author:
+                    type: string
+                  content:
+                    type: string
+                  published:
+                    type: string
+                    format: date-time
+        '400':
+          description: Bad request (e.g., missing content)
+
+  /authors/{author_id}/entries/{entry_id}/likes:
+    get:
+      summary: Get all likes for a specific entry
+      parameters:
+        - in: path
+          name: author_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the author.
+        - in: path
+          name: entry_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the entry.
+      responses:
+        '200':
+          description: A list of likes on the specified entry
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  type:
+                    type: string
+                    example: likes
+                  likes:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        author:
+                          type: string
+                        published:
+                          type: string
+                          format: date-time
+        '404':
+          description: Entry or author not found
+
+    post:
+      summary: Like a specific entry
+      parameters:
+        - in: path
+          name: author_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the author.
+        - in: path
+          name: entry_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the entry.
+      responses:
+        '201':
+          description: Successfully liked the entry
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  author:
+                    type: string
+                  entry:
+                    type: string
+                  published:
+                    type: string
+                    format: date-time
+        '404':
+          description: Entry or author not found
+
+    delete:
+      summary: Remove a like from a specific entry
+      parameters:
+        - in: path
+          name: author_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the author.
+        - in: path
+          name: entry_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the entry.
+      responses:
+        '200':
+          description: Successfully removed the like
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Like removed successfully.
+        '404':
+          description: Entry or author not found
+
+  /authors/{author_id}/comments/{comment_id}/likes:
+    get:
+      summary: Get all likes for a specific comment
+      parameters:
+        - in: path
+          name: author_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the author.
+        - in: path
+          name: comment_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the comment.
+      responses:
+        '200':
+          description: A list of likes on the specified comment
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  type:
+                    type: string
+                    example: likes
+                  likes:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        author:
+                          type: string
+                        published:
+                          type: string
+                          format: date-time
+        '404':
+          description: Comment or author not found
+
+    post:
+      summary: Like a specific comment
+      parameters:
+        - in: path
+          name: author_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the author.
+        - in: path
+          name: comment_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the comment.
+      responses:
+        '201':
+          description: Successfully liked the comment
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  author:
+                    type: string
+                  comment:
+                    type: string
+                  published:
+                    type: string
+                    format: date-time
+        '404':
+          description: Comment or author not found
+
+    delete:
+      summary: Remove a like from a specific comment
+      parameters:
+        - in: path
+          name: author_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the author.
+        - in: path
+          name: comment_id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the comment.
+      responses:
+        '200':
+          description: Successfully removed the like
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Like removed successfully.
+        '404':
+          description: Comment or author not found

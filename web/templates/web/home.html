@@ -1,0 +1,28 @@
+{% extends "web/base.html" %}
+{% load static %}
+
+{% block content %}
+<main class="home">
+  {% include 'web/individual_assets/navbar.html' with active_page='home' %}
+
+  <!-- Feed -->
+  <section class="feed" data-posts-page="home_feed">
+    {% include 'web/individual_assets/create_post.html' %}
+    <ul id="posts-container" class="posts-list">
+      <li class="loading-message">Loading posts pls wait!</li>
+    </ul>
+  </section>
+
+  <template id="post-template">
+    {% include 'web/individual_assets/post_card.html' %}
+  </template>
+
+  {% include 'web/individual_assets/post_comment.html' %}
+
+  <aside class="rightbar">
+    {% include 'web/individual_assets/author_search.html' %}
+    {% include 'web/individual_assets/right_sidebar.html' %}
+  </aside>
+
+</main>
+{% endblock %}

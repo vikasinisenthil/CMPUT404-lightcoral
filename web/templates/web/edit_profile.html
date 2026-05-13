@@ -1,0 +1,46 @@
+{% extends "web/base.html" %}
+{% load static %}
+
+{% block content %}
+<main class="home">
+  {% include 'web/individual_assets/navbar.html' with active_page='profile' %}
+
+  <section class="feed">
+    <h2>Edit Profile</h2>
+    
+    <form id="editing-profile-form">
+      
+      <div class="form-input-group">
+        <label for="displayName">Display Name</label>
+        <input type="text" id="displayName" name="displayName" required>
+      </div>
+
+      <div class="form-input-group">
+        <label for="profile_description">Profile Description</label>
+        <input type="text" id="profile_description" name="profile_description" placeholder="Put your profile desctiption">
+      </div>
+
+      <div class="form-input-group">
+        <label for="github">GitHub URL</label>
+        <input type="url" id="github" name="github" placeholder="github link here">
+      </div>
+
+      <div class="form-input-group">
+        <label for="profileImage">Profile Image URL</label>
+        <input type="url" id="profileImage" name="profileImage" placeholder="your profile image url here">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="save-button">Save Profile Changes</button>
+        <a href="{% url 'profile' author_serial=current_author_serial %}" class="cancel-button">Cancel</a>      </div>
+    </form>
+  </section>
+
+  <aside class="rightbar">
+    {% include 'web/individual_assets/author_search.html' %}
+    {% include 'web/individual_assets/right_sidebar.html' %}
+  </aside>
+</main>
+
+<script src="{% static 'web/scripts/edit_profile.js' %}"></script>
+{% endblock %}

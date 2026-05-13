@@ -1,0 +1,68 @@
+{% load static %}
+<li class="post-item">
+  <article class="post">
+    <header class="post-header">
+      <img class="profile-pic" src="{% static 'web/images/icon-profile.svg' %}" alt="Profile picture">
+      <div class="author-info">
+        <h3><a class="post-title"></a></h3>
+        <div class="author-post-info">
+          <a class="author-link" href="#"></a>
+          · 
+          <div class="visibility-label"><p></p></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="post-body">
+      <img class="post-image" style="display:none;" alt="Post image">
+      <div class="post-content"></div>
+      <div class="md-content" style="display:none;"></div>
+    </section>
+
+    <footer class="post-footer">
+      <nav class="post-engagement">
+        <button class="like-button">
+          <img 
+          src="{% static 'web/images/icon-like.svg' %}" 
+          data-like-src="{% static 'web/images/icon-like.svg' %}"
+          data-like-src-light="{% static 'web/images/icon-like-light.svg' %}"
+          data-liked-src="{% static 'web/images/icon-liked.svg' %}"
+          data-liked-src-light="{% static 'web/images/icon-liked-light.svg' %}"
+          alt="Like icon"
+          >
+        </button>
+        <button class="comment-button"
+          data-author-id="{{ entry.author.id }}"
+          data-entry-id="{{ entry.id }}"
+        >
+          <img 
+            src="{% static 'web/images/icon-comment.svg' %}" 
+            data-comment-src="{% static 'web/images/icon-comment.svg' %}"
+            data-comment-src-light="{% static 'web/images/icon-comment-light.svg' %}"
+            alt="Comment icon"
+          >
+        </button>
+        <button class="repost-button">
+          <img 
+            src="{% static 'web/images/icon-repost.svg' %}"
+            data-repost-src="{% static 'web/images/icon-repost.svg' %}"
+            data-repost-src-light="{% static 'web/images/icon-repost-light.svg' %}" 
+            alt="Repost icon"
+          >
+        </button>
+        <span id="copied-msg">Copied!</span>
+      </nav>
+      <div class="owner-actions">
+        <button class="edit-button" style="display:none;"><img src="{% static 'web/images/icon-edit.svg' %}" alt="edit button"></button>
+        <!-- <button class="delete-button" style="display:none;"><img src="{% static 'web/images/icon-delete.svg' %}" alt="delete button"></button> -->
+      </div>
+      <div class="post-line"></div>
+      <p class="meta">
+        <data class="comment-count">0</data> comments 
+        · 
+        <data class="like-count">0</data> likes
+      </p>
+    </footer>
+  </article>
+</li>
+

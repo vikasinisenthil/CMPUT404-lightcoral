@@ -1,0 +1,284 @@
+/**
+ * Styles the profile section
+ */
+
+section.feed-profile {
+  justify-self: center;
+  align-self: center;
+  width: 568.4px;
+  gap: 0;
+  z-index: 1;
+}
+
+.profile-banner {
+  width: 600px; 
+  height: 185px;
+  border: 2px solid var(--border-default);
+  border-bottom: none;
+  box-sizing: border-box;
+  border-radius: 11px 11px 0 0;
+  position: relative;
+  background: linear-gradient(132deg, var(--gradient-dark), var(--gradient-light));
+}
+
+.profile-pic-container {
+  position: absolute;
+  bottom: 87px;
+  left: 28px;
+}
+
+.profile-info {
+  padding: 78px 28px 18px 32px;
+  width: 600px; 
+  background: var(--bg-surface);
+  border-radius: 0 0 13px 13px;
+  border: 2px solid var(--border-default);
+  box-sizing: border-box; 
+  box-shadow:
+    0 1px 3px rgba(68, 68, 68, 0.015);
+  position: relative;
+  z-index: -1;
+}
+
+.profile-pic-large {
+  /* overlaps the banner so needs absolute positioning */
+  position: absolute;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  border: 4px solid white;
+  object-fit: cover;
+  top: 20px;
+}
+
+#profile-edit-button {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  border: none;
+  padding: 7px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+#profile-edit-button path {
+  fill: white;
+}
+
+.profile-info h2 {
+  margin: 0 0 6px 0;
+  font-size: 23px;
+  color: var(--text-primary);
+}
+
+.profile-description {
+  margin: 9px 0 13px 0;
+  color: var(--text-secondary);
+}
+
+.profile-pic-large-placeholder {
+  position: absolute;
+  bottom: -48px;
+  left: 28px;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  border: 4px solid white;
+  background: white;
+  padding: 11px;
+}
+
+
+.follower-stats {
+  display: flex;
+  gap: 19px;
+  margin: 9px 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.follower-stats strong {
+  color: var(--text-primary);
+}
+
+.contribution-stats {
+  /* stats below the github graph */
+  display: flex;
+  justify-content: space-around;
+  padding: 16px 0;
+}
+
+.github-contributions {
+  /* placeholder for github graph until we implement it */
+  background: var(--bg-surface);
+  height: 117px;
+  border-radius: 7px;
+  margin: 19px 0;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--border-default);
+}
+
+.contribution-stats .label {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.contribution-grid {
+  /* visual grid 4 github contributions until we implement it*/
+  display: grid;
+  grid-template-columns: repeat(52, 1fr);
+  gap: 2px;
+}
+
+.contribution-square {
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+}
+
+.profile-posts-header {
+  padding: 0 11px;
+  margin: 19px 0 11px 0;
+  color: var(--text-primary);
+  font-weight: normal;
+}
+
+.contribution-stats .value {
+  font-size: 17px;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.no-posts {
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 21px;
+}
+
+.no-posts-message {
+  color: var(--text-primary);
+}
+
+.editing-profile-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--bg-surface);
+  border: 3px solid var(--border-default);
+  border-radius: 9px;
+  padding: 31px;
+  box-sizing: border-box;
+}
+
+.form-input-group {
+  margin-bottom: 21px;
+}
+
+.form-input-group label {
+  display: block;
+  color: var(--text-primary);
+  margin-bottom: 7px;
+}
+
+.form-input-group input {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.form-input-group input:focus {
+  outline: none; /* if i dont do this it overlaps with the pink one */
+  border-color: var(--text-accent);
+}
+
+.form-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.save-button {
+  background-color: var(--bg-hover);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.save-button:hover {
+  background-color: var(--text-accent);
+  opacity: 0.8;
+}
+
+.cancel-button {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 2px solid var(--border-default);
+  border-radius: 8px;
+  padding: 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.cancel-button:hover {
+  border-color: var(--text-accent);
+}
+
+.github-link {
+  position: absolute;
+  top: 25px;
+  right: 30px;
+}
+
+.github-link > a > img {
+  width: 20px;
+}
+
+.github-link > a, 
+.remote-profile-link  > a {
+  display: flex;
+  align-items: center;
+  color: var(--text-accent);
+  text-decoration: none;
+  gap: 5px;
+}
+
+.github-link > a:hover, 
+.remote-profile-link > a:hover{
+  color: var(--text-accent-hover);
+  text-decoration: underline;
+}
+
+#follow-button,
+#unfollow-button {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-button);
+  border-radius: 8px;
+  padding: 5px 10px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.followers-stat,
+.following-stat,
+.friends-stat {
+  cursor: pointer;
+  text-decoration: underline;
+}

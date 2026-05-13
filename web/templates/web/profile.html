@@ -1,0 +1,91 @@
+{% extends "web/base.html" %}
+{% load static %}
+
+{% block content %}
+{% include 'web/individual_assets/follow_modal.html' %}
+<main class="{% if current_author %}home{% else %}home-anonymous{% endif %}">
+  {% if current_author %}
+  {% include 'web/individual_assets/navbar.html' with active_page='profile' %}
+  {% endif %}
+
+  <!-- Author Profile Content -->
+  <section class="feed feed-profile" data-author-id="{{ author_serial }}" data-posts-page="profile_posts">
+    <div class="profile-banner">
+      <div class="profile-pic-container">
+        <img src="{% static 'web/images/icon-profile.svg' %}" alt="profile" class="profile-pic-large">
+      </div>
+
+      {% if current_author and current_author_serial == author_serial %}
+      <a href="{% url 'edit_profile' author_serial=author_serial %}" id="profile-edit-button"><img src="" alt="">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12.9766 6.52734C14.4601 8.8749 16.4627 10.8633 18.8379 12.332L8.06445 23.1064C7.63941 23.5315 7.4271 23.7441 7.16602 23.8838C6.90492 24.0235 6.60995 24.0833 6.02051 24.2012L0.652344 25.2744C0.319733 25.3409 0.153202 25.3739 0.0585938 25.2793C-0.0356565 25.1847 -0.00292509 25.0185 0.0634766 24.6865L1.1377 19.3174C1.25557 18.728 1.31438 18.433 1.4541 18.1719C1.59384 17.9109 1.8065 17.6984 2.23145 17.2734L12.9766 6.52734ZM20.333 0C21.1614 0 21.8288 0.666667 23.1621 2L23.3389 2.17676C24.6719 3.50983 25.3389 4.17654 25.3389 5.00488C25.3389 5.83323 24.6719 6.49994 23.3389 7.83301L20.2959 10.875C17.8697 9.47043 15.8528 7.46831 14.4307 5.07324L17.5049 2C18.838 0.666929 19.5048 0.000260654 20.333 0Z"
+            fill="#E8E8E8" />
+        </svg>
+      </a>
+      {% endif %}
+    </div>
+
+    <div class="profile-info">
+      <h2>Loading profile info from JS..</h2>
+      <p class="profile-description"></p>
+      {% if current_author and current_author_serial != author_serial %}
+      {% if not is_following %}
+      {% if not follow_pending %}
+      <button id="follow-button" data-author-id="{{ author_serial }}">Follow</button>
+      {% else %}
+      <button id="follow-button" data-author-id="{{ author_serial }}">Requested</button>
+      {% endif %}
+      {% else %}
+      <button id="unfollow-button" data-author-id="{{ author_serial }}">Unfollow</button>
+      {% endif %}
+
+      {% endif %}
+
+      <div class="follower-stats">
+        <p class="followers-stat follow-link" data-author-serial="{{ author_serial }}" data-mode="followers">
+          <strong id="follower_count">{{ follower_count }}</strong> followers
+        </p>
+
+        <p class="following-stat follow-link" data-author-serial="{{ author_serial }}" data-mode="following">
+          <strong id="following_count">{{ following_count }}</strong> following
+        </p>
+
+        <p class="friends-stat follow-link" data-author-serial="{{ author_serial }}" data-mode="friends">
+          <strong id="friend_count">{{ friend_count }}</strong> friends
+        </p>
+      </div>
+      <script>
+        window.PROFILE_AUTHOR_ID = "{{ author_serial }}";  // Profile owner's ID
+      </script>
+      <div class="github-link">
+        <a href="#">
+          <img src="{% static 'web/images/icon-github.svg' %}" alt="github-link">
+          <p>Github</p>
+        </a>
+      </div>
+      <div class="remote-profile-link">
+        <a href="#"><img src="{% static 'web/images/icon-dark.svg' %}" alt="profile"> Remote Profile Link</a>
+      </div>
+    </div>
+
+    <!-- Authors posts need to show up on their profile page -->
+    <ul id="posts-container" class="posts-list">
+      <li class="loading-message">Loading author posts...</li>
+    </ul>
+  </section>
+
+  <!-- this is the hidden template for cloning post cards -->
+  <template id="post-template">
+    {% include 'web/individual_assets/post_card.html' %}
+  </template>
+  {% include 'web/individual_assets/post_comment.html' %}
+
+  {% if current_author %}
+  <aside class="rightbar">
+    {% include 'web/individual_assets/author_search.html' %}
+    {% include 'web/individual_assets/right_sidebar.html' %}
+  </aside>
+  {% endif %}
+</main>
+{% endblock %}

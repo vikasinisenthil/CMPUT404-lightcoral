@@ -1,0 +1,99 @@
+body.modal-open {
+  overflow: hidden;
+}
+
+#follow-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+  z-index: 9999;
+}
+
+#follow-overlay.active {
+  display: block;
+}
+
+#follow-modal {
+  background-color: var(--bg-surface);
+  padding: 2rem;
+  position: relative;
+  border-radius: 8px;
+  max-width: 600px;
+  width: 90%;
+  box-shadow: 0 0 20px var(--dark-shadow);
+  color: var(--text-primary);
+  min-height: fit-content;
+  overflow: visible;
+  margin: 0 auto;
+}
+
+
+.follow-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.follow-header h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--text-primary);
+}
+
+#follow-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.follow-line {
+  width: 100%;
+  height: 1px;
+  background-color: var(--light-shadow);
+  margin: 1rem 0;
+}
+
+#follow-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow: visible;
+  max-height: none;
+}
+
+.follow-user {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 0;
+}
+
+.follow-user img.profile-pic {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.follow-user a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+
+.follow-user a:hover {
+  color: var(--bg-hover);
+  text-decoration: underline;
+}
+
+.loading-follow {
+  text-align: center;
+  color: var(--text-secondary);
+}

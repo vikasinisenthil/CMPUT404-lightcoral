@@ -1,0 +1,46 @@
+{% load static %}
+<section class="create-post" data-author-id="{{ current_author_serial }}">
+    <!-- Post this form upon submit-->
+    <div class="author-new-post">
+      <img class="profile-pic" src="{% if current_author.profileImage %}{{ current_author.profileImage }}{% else %}{% static 'web/images/icon-profile.svg' %}{% endif %}" alt="Profile picture">
+      <div>
+        <h4>Create a new post</h4>
+        <!-- Title input -->
+        <textarea id="post-title" name="title" placeholder="Give it a title..."></textarea>
+        <!-- Content input -->
+        <textarea id="post-content" name="content" placeholder="Today I'm feeling..."></textarea>
+      </div>
+    </div>
+
+    <div class="post-line"></div>
+
+    <div class="post-actions">
+      <div class="selections">
+        <!-- Clickable icon -->
+        <label for="post-image" class="image-picker" title="Add image">
+          <img
+            id="image-icon"
+            src="{% static 'web/images/icon-image.svg' %}"
+            data-image-src="{% static 'web/images/icon-image.svg' %}"
+            data-image-src-light="{% static 'web/images/icon-image-light.svg' %}"
+            alt="Add image"
+            role="button"
+            tabindex="0"
+            style="cursor:pointer"
+          >
+        </label>
+
+        <!-- The actual file input -->
+        <input id="post-image" type="file" accept="image/png,image/jpeg" style="display: none;">
+
+        <!-- optional filename preview -->
+        <span id="post-image-name" class="ml-2"></span>
+        <select id="post-visibility" name="visibility">
+          <option value="PUBLIC">Public</option>
+          <option value="UNLISTED">Unlisted</option>
+          <option value="FRIENDS">Friends Only</option>
+        </select>
+      </div>
+      <button id="post-submit" class="post-button" type="button">POST</button>
+    </div>
+  </section>

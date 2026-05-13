@@ -1,0 +1,18 @@
+/**
+ * Styles the home page
+ */
+
+.home {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.home-anonymous {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 3rem;
+  padding: 0 2rem;
+}

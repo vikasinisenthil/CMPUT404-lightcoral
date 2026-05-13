@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LightCoral</title>
+  <link rel="stylesheet" href="{% static 'web/styles/base.css' %}">
+  <link rel="stylesheet" href="{% static 'web/styles/home.css' %}">
+  <link rel="stylesheet" href="{% static 'web/styles/navbar.css' %}">
+  <link rel="stylesheet" href="{% static 'web/styles/feed.css' %}">
+  <link rel="stylesheet" href="{% static 'web/styles/rightbar.css' %}">
+  <link rel="stylesheet" href="{% static 'web/styles/profile.css' %}">
+  <link rel="stylesheet" href="{% static 'web/styles/comment.css' %}">
+  <link rel="stylesheet" href="{% static 'web/styles/login.css' %}">
+  <link rel="stylesheet" href="{% static 'web/styles/theme.css' %}">
+  <link rel="stylesheet" href="{% static 'web/styles/search.css' %}">
+  <link rel="stylesheet" href="{% static 'web/styles/follow_list.css' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet">
+</head>
+
+<body data-current-author-id="{% if current_author %}{{ current_author.id }}{% else %}{% endif %}">
+  <header class="topbar">
+    <h2 class="logo">Light<strong>Coral</strong></h2>
+    <nav class="topbar-nav">
+      <img 
+        class="theme-icon"
+        src="{% static 'web/images/icon-dark.svg' %}" 
+        data-light-mode-src="{% static 'web/images/icon-light.svg' %}"
+        alt="Dark mode icon"
+      >
+      {% if current_author %}
+      <button class="logout">Log Out</button>
+      {% endif %}
+    </nav>
+  </header>
+
+  {% block content %}{% endblock %}
+</body>
+
+<script>
+  // getting the curr author id from serverside context processor so that we just jave one source of truth for auth and whos signed in
+  // this uses Django's session authentication so th user is authenticated after successful login
+  const authorIdStr = document.body.dataset.currentAuthorId;
+  window.CURRENT_AUTHOR_ID = authorIdStr || null;
+</script>
+
+<!-- Marked UMD: gives window.marked -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="{% static 'web/scripts/utils.js' %}"></script>
+<script src="{% static 'web/scripts/markdown-renderer.min.js' %}"></script>
+<script src="{% static 'web/scripts/likes.js'%}"></script>
+<script src="{% static 'web/scripts/profile.js' %}"></script>
+<script src="{% static 'web/scripts/posts.js'%}"></script>
+<script src="{% static 'web/scripts/post-actions-color.js'%}"></script>
+<script src="{% static 'web/scripts/create_post.js'%}"></script>
+<script src="{% static 'web/scripts/comments.js'%}"></script>
+<script src="{% static 'web/scripts/theme.js'%}"></script>
+<script src="{% static 'web/scripts/login.js' %}"></script>
+<script src="{% static 'web/scripts/logout.js' %}"></script>
+<script src="{% static 'web/scripts/follow_requests.js' %}"></script>
+<script src="{% static 'web/scripts/followers_list.js' %}"></script>
+<script src="{% static 'web/scripts/search_authors.js' %}"></script>
+</html>

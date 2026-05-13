@@ -1,0 +1,173 @@
+{% extends "web/base.html" %}
+{% load static %}
+
+{% block content %}
+<main class="login">
+  <section class="feed-preview">
+    <div class="articles-preview">
+      <h1 class="login-title">Light<strong>Coral</strong></h1>
+      <article class="post person-3">
+        <header class="post-header person">
+          <img class="profile-pic" src="/static/web/images/icon-person-3.png" alt="Profile picture">
+          <div class="author-info">
+            <h3 class="post-title">Your Name Shenanigans</h3>
+            <p>
+              <a class="author-link" href="">Estelle DeWood</a>
+            </p>
+          </div>
+        </header>
+        <section class="post-body">
+          <img class="post-image" style="display:none;" alt="Post image">
+          <div class="md-content post-text" style="display: block;" data-ct="text/plain">I am <strong>THE</strong> Y/N..
+          </div>
+        </section>
+        <footer class="post-footer">
+
+          <div class="owner-actions">
+            <button class="edit-button" style="display:none;">Edit</button>
+            <button class="delete-button" style="display:none;">Delete</button>
+          </div>
+          <div class="post-line"></div>
+          <p class="meta meta-3">
+            <data>530</data> comments
+            ·
+            <data>200</data> likes
+          </p>
+        </footer>
+      </article>
+      <article class="post person-2">
+        <header class="post-header">
+          <img class="profile-pic" src="/static/web/images/icon-person-2.png" alt="Profile picture">
+          <div class="author-info">
+            <h3 class="post-title">I got a new puppy!!</h3>
+            <p>
+              <a class="author-link" href="">Leon Dahlman</a>
+            </p>
+          </div>
+        </header>
+        <section class="post-body">
+          <img class="post-image" style="display:none;" alt="Post image">
+          <div class="md-content" style="display: block;" data-ct="text/plain">Isn’t my puppy so cute?</div>
+        </section>
+        <footer class="post-footer">
+          <nav class="post-engagement">
+            <button>
+              <img 
+                src="/static/web/images/icon-like.svg"
+                alt="Comment icon"
+              >
+            </button>
+            <button>
+              <img src="/static/web/images/icon-comment.svg" alt="Comment icon">
+            </button>
+            <button>
+              <img src="/static/web/images/icon-repost.svg" alt="Repost icon">
+            </button>
+          </nav>
+          <div class="owner-actions">
+            <button class="edit-button" style="display:none;">Edit</button>
+            <button class="delete-button" style="display:none;">Delete</button>
+          </div>
+          <div class="post-line"></div>
+          <p class="meta">
+            <data>67</data> comments
+            ·
+            <data>5.4k</data> likes
+          </p>
+        </footer>
+      </article>
+      <article class="post person-1">
+        <header class="post-header">
+          <img class="profile-pic" src="/static/web/images/icon-person-1.png" alt="Profile picture">
+          <div class="author-info">
+            <h3 class="post-title">Daily Thought</h3>
+            <p>
+              <a class="author-link" href="">Gina Mill</a>
+            </p>
+          </div>
+        </header>
+        <section class="post-body">
+          <img class="post-image" style="display:none;" alt="Post image">
+          <div class="md-content" style="display: block;" data-ct="text/plain">Growth isn’t always loud. Sometimes it’s
+            small decisions, quiet mornings, and showing up even when you’d rather not.</div>
+        </section>
+        <footer class="post-footer">
+          <nav class="post-engagement">
+            <button class="like-button-inactive">
+              <img 
+                src="/static/web/images/icon-like.svg" 
+                data-like-src="/static/web/images/icon-like.svg"
+                data-like-src-light="{% static 'web/images/icon-like-light.svg' %}"
+              >
+            </button>
+            <button class="comment-button" data-author-id="1" data-entry-id="5e4e20c6-9472-47f3-816b-116b8b765c04">
+              <img 
+                src="/static/web/images/icon-comment.svg" 
+                data-comment-src="{% static 'web/images/icon-comment.svg' %}"
+                data-comment-src-light="{% static 'web/images/icon-comment-light.svg' %}"
+                alt="Comment icon"
+              >
+            </button>
+            <button class="repost-button">
+              <img 
+                src="/static/web/images/icon-repost.svg"
+                data-repost-src="{% static 'web/images/icon-repost.svg' %}"
+                data-repost-src-light="{% static 'web/images/icon-repost-light.svg' %}" 
+                alt="Repost icon"
+              >
+            </button>
+          </nav>
+          <div class="owner-actions">
+            <button class="edit-button" style="display:none;">Edit</button>
+            <button class="delete-button" style="display:none;">Delete</button>
+          </div>
+          <div class="post-line"></div>
+          <p class="meta">
+            <data>72</data> comments
+            ·
+            <data>3.2k</data> likes
+          </p>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="login-section">
+    <div class="login-container">
+      <h2>The only social media app<br>you’ll ever <strong>need.</strong></h2>
+
+      <form class="login-form" action="#" method="post" signup-login-form-mode="login">
+        <div class="input-group">
+          <input type="text" id="username" name="username" placeholder="username" required />
+        </div>
+
+        <div class="input-group">
+          <input type="password" id="password" name="password" placeholder="password" required />
+        </div>
+
+        <!-- these are for sign up only, theyre hidden by default -->
+        <div class="input-group signup-only" style="display: none;">
+          <input type="url" id="github" name="github" placeholder="github url"/>
+        </div>
+
+        <div class="input-group signup-only" style="display: none;">
+          <input type="url" id="profileImage" name="profileImage" placeholder="profile image url (optional)" />
+        </div>
+
+        <button type="submit" class="signin-button">Sign In</button>
+
+        <div class="divider">
+          <div class="login-line-left"></div>
+          <span>OR</span>
+          <div class="login-line-right"></div>
+        </div>
+
+        <p class="signup-text">
+          <span class="toggle-text"></span>
+          <a href="#" class="signup-link">Sign Up</a>
+        </p>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}

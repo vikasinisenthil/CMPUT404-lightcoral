@@ -1,0 +1,46 @@
+{% load static %}
+
+<div class="comment-modal">
+  <article class="post-comment">
+    <header class="post-header">
+      {% if entry.author.profileImage %}
+      <img class="profile-pic" src="{{ entry.author.profileImage }}" alt="Profile picture">
+      {% else %}
+      <img class="profile-pic" src="{% static 'web/images/icon-profile.svg' %}" alt="Default profile picture">
+      {% endif %}
+
+      <div class="author-info">
+        <h3 class="post-title">{{ entry.title }}</h3>
+        <p>
+          <a href="{% url 'profile' author_serial=author_serial %}">
+            {{ entry.author.displayName }}
+          </a>
+        </p>
+      </div>
+    </header>
+
+    <section class="post-body">
+      {% if "image" in entry.contentType %}
+      <img class="post-image" src="data:{{ entry.contentType }},{{ entry.content }}" alt="Post image">
+      {% else %}
+      <div class="post-content md-content" data-ct="{{ entry.contentType }}">
+        {{ entry.content|safe }}
+      </div>
+      {% endif %}
+    </section>
+
+    <div class="post-line"></div>
+  </article>
+
+  <form class="comment-form" method="POST" data-entry-id="{{ entry_serial }}" data-author-id="{{ author_serial }}">
+    {% csrf_token %}
+    <textarea name="comment" placeholder="Write a comment..." required></textarea>
+    <button class="comment-submit-button" type="submit">Post</button>
+  </form>
+
+  <h4>Comments</h4>
+  <section id="comments-container" class="comments-section" data-author-id="{{ author_serial }}"
+    data-entry-id="{{ entry_serial }}">
+    <p class="loading-comments">Loading comments...</p>
+  </section>
+</div>

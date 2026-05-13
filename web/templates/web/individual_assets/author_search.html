@@ -1,0 +1,23 @@
+{% load static %}
+
+<section class="search-authors-section">
+  <h4>Search For Authors</h4>
+  <div class="search-container">
+    <input
+    type="text"
+    id="author-search-input"
+    class="author-search-input"
+    placeholder="Search for an author..."
+    autocomplete="off"
+    >
+    <button id="author-search-button">Search</button>
+  </div>
+  <div id="author-search-results">
+    <!-- results will go here, auto populated by JS -->
+  </div>
+</section> 
+
+<!-- this is the hidden template for author search results -->
+<template id="author-search-template">
+    {% include 'web/individual_assets/author_search_result.html' %}
+</template>

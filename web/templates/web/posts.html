@@ -1,0 +1,30 @@
+{% extends "web/base.html" %}
+{% load static %}
+
+{% block content %}
+<main class="{% if current_author %}home{% else %}home-anonymous{% endif %}">
+    {% if current_author %}
+        {% include 'web/individual_assets/navbar.html' with active_page=posts_page %}
+    {% endif %}
+
+    <section class="feed" data-author-id="{{ author_serial }}" data-posts-page="{{ posts_page }}" data-entry-id="{% if posts_page == 'unique' %}{{ entry_serial }}{% else %}{% endif %}">
+        <ul id="posts-container" class="posts-list">
+            <li class="loading-message">Loading posts...</li>
+        </ul>
+    </section>
+
+    <!-- this is the hidden template for cloning post cards -->
+    <template id="post-template">
+        {% include 'web/individual_assets/post_card.html' %}
+    </template>
+    {% include 'web/individual_assets/post_comment.html' %}
+
+    {% if current_author %}
+        <aside class="rightbar">
+        {% include 'web/individual_assets/author_search.html' %}
+        {% include 'web/individual_assets/right_sidebar.html' %}
+        </aside>
+    {% endif %}
+</main>
+
+{% endblock %}

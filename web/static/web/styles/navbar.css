@@ -1,0 +1,107 @@
+
+/**
+ * Styles the navigation bar
+ */
+
+.leftbar {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+}
+
+.profile {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  border-radius: 8px;
+  padding: 20px 40px 20px 20px;
+  width: 220px;
+  gap: 20px;
+  margin-left: 10px;
+  background-color: var(--bg-profile);
+  border-width: 1px;
+  box-shadow:
+    0 1px 3px rgba(0,0,0,0.025);
+}
+
+.profile > img {
+  width: 80px;
+  border-radius: 50%;
+}
+
+.profile > div {
+  margin-right: 100px;
+}
+.profile > div > p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.name, 
+.username {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 150px;
+  margin: 0;
+}
+
+.name {
+  color: var(--text-primary);
+  font-weight: normal;
+  font-size: 1.3rem;
+}
+
+.username {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-right: 35px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 1.3rem;
+  color: var(--text-primary);
+}
+
+.nav-links .active a {
+  color: var(--text-accent);
+}
+
+.nav-links .active > div {
+  background-color: var(--text-accent);
+}
+
+.feed-line, 
+.profile-line,
+.posts-line,
+.all-public-posts-line {
+  width: 3.5px;
+  height: 2.2rem;
+}
+
+.nav-links > div {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.left-divider-line {
+  width: 2px;
+  height: 100%;
+  background-color: var(--line-color);
+}
+
+.left-divider-line {
+  position: absolute;
+  right: 0;
+}

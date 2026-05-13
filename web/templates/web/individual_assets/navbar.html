@@ -1,0 +1,42 @@
+{% load static %}
+<!-- Left Sidebar -->
+<aside class="leftbar">
+  <section class="profile">
+    {% if current_author %}
+    <!-- profile picture for now is a placeholder -->
+    <img src="{% if current_author.profileImage %}{{ current_author.profileImage }}{% else %}{% static 'web/images/icon-profile.svg' %}{% endif %}" alt="profile picture">
+    <div>
+      <h3 class="name">{{ current_author.displayName|default:"Your Name" }}</h3>
+      <p class="username">@{{ current_author.displayName|lower|default:"yourname57" }}</p>
+      <p> {{ current_author.profile_description|lower|default:"" }}</p>
+    </div>
+    {% else %}
+    <img src="{% static 'web/images/icon-profile.svg' %}" alt="profile picture">
+    <div>
+      <h3 class="name">Guest</h3>
+      <p class="username">@guest</p>
+    </div>
+    {% endif %}
+  </section>
+
+  <nav class="nav-links">
+    <div {% if active_page == 'home' %}class="active"{% endif %}>
+      <div class="feed-line"></div>
+      <a href="/">Feed</a>
+    </div>
+    <div {% if active_page == 'profile' %}class="active"{% endif %}>
+      <div class="profile-line"></div>
+      <a href="{% url 'profile' author_serial=current_author_serial %}">My Profile</a>
+    </div>
+    <div {% if active_page == 'my_posts' %}class="active"{% endif %}>
+      <div class="posts-line"></div>
+      <a href="{% url 'all_my_posts' author_serial=current_author_serial %}">My posts</a>
+    </div>
+    <!-- <div {% if active_page == 'all_public_posts' %}class="active"{% endif %}>
+      <div class="all-public-posts-line"></div>
+      <a href="{% url 'all_public_posts' %}">All Public Posts</a>
+    </div> -->
+  </nav>
+  <div class="left-divider-line"></div>
+</aside>
+

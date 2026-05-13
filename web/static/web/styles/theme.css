@@ -1,0 +1,58 @@
+/**
+ * Contains the color scheme for light and dark mode
+ */
+
+:root {
+  /* Background */
+  --bg-primary: #0D0D0D;
+  --bg-surface: #181818;
+  --bg-profile: #0D0D0D;
+  --bg-topbar: #111111;
+  --bg-hover: #FF8585;
+
+  /* Text */
+  --text-primary: #FFFFFF;
+  --text-secondary: #969696;
+  --text-tertiary: #000000;
+  --text-accent: #FF8585;
+  --text-accent-hover: #e56161;
+  --text-accent-hover-secondary: #e56161;
+
+  /* Border & Lines */
+  --border-default: #000000;
+  --border-button: #8b8b8b;
+  --border-dark: #000000;
+  --border-thumb: #969696;
+  --line-color: #2D2D2D;
+
+  /* Overlay & Shadows */
+  --overlay: rgba(0, 0, 0, 0.78);
+  --dark-shadow: #0000004D;
+  --light-shadow: #707070;
+
+  /* Linear Gradient */
+  --gradient-dark: #8B1C4CB2;
+  --gradient-light: #FF8585B2;
+}
+
+/* Light mode */
+html.light-mode {
+  --bg-primary: #F6F6F7;
+  --bg-surface: #FFFFFF;
+  --bg-profile: #FFFFFF;
+  --bg-topbar: #FFFFFF;
+  --bg-hover: #AE6082;
+
+  --text-primary: #1B1B1B;
+  --text-secondary: #3D3D3D;
+  --text-tertiary: #FFFFFF;
+  --text-accent: #8B1C4C;
+  --text-accent-hover: #671845;
+  --text-accent-hover-secondary: #8B1C4C;
+
+  --border-default: #F6F6F7;
+  --border-button: #8b8b8b;
+  --line-color: #F6F6F7;
+
+  --light-shadow: #ababab;
+}

@@ -1,0 +1,46 @@
+{% load static %}
+
+<!-- Right Sidebar -->
+<aside class="rightbar-2">
+  <h4>Follow Requests</h4>
+  <section class="follow-requests">
+    {% if follow_requests %}
+    <ul id="follow-requests-list">
+      {% for follow in follow_requests %}
+      <li class="follow-request-item request" data-actor-id="{{ follow.actor.id }}"  data-object-id="{{ follow.object.id }}">
+        <img class="profile-pic"
+          src="{% if follow.actor.profileImage %}{{ follow.actor.profileImage }}{% else %}{% static 'web/images/icon-profile.svg' %}{% endif %}"
+          alt="Profile picture">
+        <div class="follow-request-info">
+          <p>
+            <strong>{{ follow.actor.displayName }}</strong><br>
+            wants to follow you!
+          </p>
+          <!-- Accept and Decline buttons -->
+          <div class="buttons flex">
+            <button type="button" class="approve-button">Accept</button>
+            <button type="button" class="reject-button">Decline</button>
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>No pending follow requests.</p>
+    {% endif %}
+  </section>
+  <h4>Connected Nodes</h4>
+  <section class="follow-requests"> 
+    {% if connected_nodes %}
+    <ul id="conneced-nodes-list">
+      {% for connected_node in connected_nodes %}
+      <li class="connected_node_host_url" data-connected-node-host-url="{{ connected_node.host_url }}">
+        <p>{{ connected_node.host_url }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>No connected nodes.</p>
+    {% endif %}
+  </section>
+</aside>
